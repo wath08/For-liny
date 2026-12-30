@@ -1,0 +1,44 @@
+:root {
+  --pink: #ffc9d8;
+  --shade: #eb9db4;
+  --hot: #e0315f;
+  --ink: #54142b;
+  --paper: #fff7f9;
+  --night: #17050e;
+  --plum: #451329;
+  --display: DynaPuff, 'Arial Rounded MT Bold', sans-serif;
+  --bounce: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  color-scheme: light;
+  background: var(--pink);
+  color: var(--ink);
+  font: 500 17px/1.6 Mali, 'Comic Sans MS', sans-serif;
+}
+h1, h2, button { margin: 0; font-family: var(--display); line-height: 1.05; }
+button { min-height: 44px; border: 0; background: none; color: inherit; font-size: 17px; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffd66b; outline-offset: 4px; }
+
+/* Every scene fills the screen and centres its content. */
+.scene {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 20px;
+  text-align: center;
+}
+.pop { animation: pop 0.5s var(--bounce); }
+@keyframes pop {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
